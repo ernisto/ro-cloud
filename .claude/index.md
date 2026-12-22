@@ -36,6 +36,9 @@ Listed as `name(path) body → query`: `path` keys fill the url, `body` is the r
 | `lib/game_pass.luau` | api key or cookie: `create(universe_id) data`, `update(universe_id, pass_id) data`, `get(universe_id, pass_id)`, `list(universe_id) → page` — multipart bodies |
 | `lib/luau_task_exec.luau` | `create(universe_id, place_id, version?) task_input`, `get(path)`, `list_logs(path) → page, view?` (`path` = `task.path`) |
 | `lib/develop.luau` | cookie, `develop.roblox.com`: `get_user_universes() → page`, `get_group_universes(group_id) → page`, `get_groups()`, `list_universe_places(universe_id) → page` |
+| `lib/config.luau` | creator configs, path `(universe_id, repository)` (`InExperienceConfig`, `DataStoresConfig`, `LeaderboardsConfig`): `get_full`, `get_draft`, `update_draft { entries }`, `overwrite_draft { entries }`, `publish { draftHash?, message?, deploymentStrategy }` |
+| `lib/matchmaking.luau` | api key or cookie: `list_player_attributes` / `list_server_attributes(universe_id)`, `create_*_attribute(universe_id) data`, `update_*_attribute(universe_id, attribute_id) patch`, `get_default_weights(universe_id)`, `list_configurations(universe_id)`, `create_configuration(universe_id) data`, `update_configuration(universe_id, configuration_id) patch` (the only way to set signal weights), `create_signal(universe_id, configuration_id) data`, `update_signal(…, signal_name) data`, `list_places(universe_id)`, `set_place(universe_id) data`, `reset_place(universe_id, place_id)` |
+| `lib/notification.luau` | notification strings, api key or cookie: `list(universe_id) → UniverseId, Count?, Cursor?`, `get(universe_id) → Id`, `create(universe_id) data`, `update(universe_id) patch` |
 
 ## tests/
 

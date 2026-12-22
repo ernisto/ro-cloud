@@ -143,6 +143,40 @@ export type config_draft_patch = config.draft_patch
 export type config_publish_body = config.publish_body
 export type config_publish_response = config.publish_response
 
+local matchmaking = require '@self/matchmaking'
+export type matchmaking_data_type = matchmaking.data_type
+export type matchmaking_attribute_value = matchmaking.attribute_value
+export type matchmaking_attribute_location = matchmaking.attribute_location
+export type matchmaking_player_attribute_data = matchmaking.player_attribute_data
+export type matchmaking_player_attribute_creation = matchmaking.player_attribute_creation
+export type matchmaking_player_attribute_patch = matchmaking.player_attribute_patch
+export type matchmaking_player_attribute_response = matchmaking.player_attribute_response
+export type matchmaking_player_attributes_list = matchmaking.player_attributes_list
+export type matchmaking_server_attribute_data = matchmaking.server_attribute_data
+export type matchmaking_server_attribute_creation = matchmaking.server_attribute_creation
+export type matchmaking_server_attribute_patch = matchmaking.server_attribute_patch
+export type matchmaking_server_attribute_response = matchmaking.server_attribute_response
+export type matchmaking_server_attributes_list = matchmaking.server_attributes_list
+export type matchmaking_server_attribute_default = matchmaking.server_attribute_default
+export type matchmaking_signal_data = matchmaking.signal_data
+export type matchmaking_signal_body = matchmaking.signal_body
+export type matchmaking_weights = matchmaking.weights
+export type matchmaking_default_weights = matchmaking.default_weights
+export type matchmaking_configuration_data = matchmaking.configuration_data
+export type matchmaking_configuration_creation = matchmaking.configuration_creation
+export type matchmaking_configuration_patch = matchmaking.configuration_patch
+export type matchmaking_configuration_response = matchmaking.configuration_response
+export type matchmaking_configurations_list = matchmaking.configurations_list
+export type matchmaking_place_body = matchmaking.place_body
+export type matchmaking_places_list = matchmaking.places_list
+
+local notification = require '@self/notification'
+export type notification_string_data = notification.string_data
+export type notification_string_creation = notification.string_creation
+export type notification_string_patch = notification.string_patch
+export type notification_string_create_response = notification.string_create_response
+export type notification_strings_page = notification.strings_page
+
 local develop = require '@self/develop'
 export type dev_universe_data = develop.universe_data
 export type dev_group_data = develop.group_data
@@ -172,5 +206,7 @@ return table.freeze {
 	product = developer_product,
 	develop = develop,
 	config = config,
+	matchmaking = matchmaking,
+	notification = notification,
 	pass = pass,
 }

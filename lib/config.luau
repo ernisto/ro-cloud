@@ -3,7 +3,8 @@ local web = require './web'
 -- defs
 -- `InExperienceConfig` holds ConfigService values; `DataStoresConfig` holds `user_data_templates`
 -- (https://create.roblox.com/docs/cloud-services/data-stores/right-to-be-forgotten#configure-automated-rtbf-via-configs-api)
-export type repository = 'InExperienceConfig' | 'DataStoresConfig'
+-- `LeaderboardsConfig` holds the leaderboards shown by the engine
+export type repository = 'InExperienceConfig' | 'DataStoresConfig' | 'LeaderboardsConfig'
 
 export type entry_data = { value: any, description: string? }
 export type full_data = { entries: { [string]: entry_data }? }

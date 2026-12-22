@@ -48,6 +48,26 @@ test.suite('api', function(s)
 		)
 	end)
 
+	s:case('matchmaking_and_notification_paths', function(t)
+		local auth = cloud.auth.new:api_key 'k'
+		local signal = cloud.matchmaking.update_signal:request(
+			auth,
+			{ universe_id = 1, configuration_id = 'c', signal_name = 's' },
+			{
+				scoringConfigurationId = 'c',
+				signalConfiguration = { name = 's', customSignalType = 'PlayerCategorical' },
+			}
+		)
+		t.eq(signal.method, 'PATCH')
+		t.eq(signal.url, 'https://apis.roblox.com/matchmaking-api/v1/matchmaking/scoring-configuration/c/signals/s')
+
+		local list = cloud.notification.list:request(auth, { universe_id = 1 }, nil, { UniverseId = 1, Count = 5 })
+		t.eq(
+			list.url,
+			'https://apis.roblox.com/notifications/v1/developer-configuration/experience-notifications-list?Count=5&UniverseId=1'
+		)
+	end)
+
 	s:case('optional_path_segment', function(t)
 		local auth = cloud.auth.new:api_key 'k'
 		local unscoped =
